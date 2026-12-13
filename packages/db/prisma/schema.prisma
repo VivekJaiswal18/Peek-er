@@ -89,25 +89,32 @@ model PullRequest {
 }
 
 model ReviewRun {
-  id              Int      @id @default(autoincrement())
-  userId          Int?
-  pullRequestId   Int
-  status          String   // queued, running, completed, failed
-  triggerType     String   // webhook, manual, scheduled
-  model           String
-  startedAt       DateTime @default(now())
-  finishedAt      DateTime?
-  errorMessage    String?
+  id                  Int         @id @default(autoincrement())
+  userId              Int?
+  pullRequestId       Int
+  status              String   // queued, running, completed, failed, superseded
+  triggerType         String   // webhook, manual, scheduled
+  model               String
 
-  summary         String?
-  riskLevel       String?  // low, medium, high
-  tokensUsed      Int?
-  costCents       Int?
+  processingWorkerId  String?
+  processingExpireAt  DateTime?
+  attemptCount        Int         @default(0)
+  lastAttempt         DateTime?
+  reviewedHeadSha       String?
 
-  user            User?        @relation(fields: [userId], references: [id])
-  pullRequest     PullRequest  @relation(fields: [pullRequestId], references: [id])
-  findings        ReviewFinding[]
-  comments        ReviewComment[]
+  startedAt           DateTime    @default(now())
+  finishedAt          DateTime?
+  errorMessage        String?
+
+  summary             String?
+  riskLevel           String?  // low, medium, high
+  tokensUsed          Int?
+  costCents           Int?
+
+  user                User?        @relation(fields: [userId], references: [id])
+  pullRequest         PullRequest  @relation(fields: [pullRequestId], references: [id])
+  findings            ReviewFinding[]
+  comments            ReviewComment[]
 }
 
 model ReviewFinding {
@@ -138,10 +145,38 @@ model ReviewComment {
   lineNumber          Int?
   body                String
   status              String   // pending, posted, failed, dismissed
+  fingerprint         String
+  processingWorkerId  String?
+  processingExpireAt  DateTime?
+  attemptCount        Int       @default(0)
+  lastAttempt         DateTime?
+  lastError           String?
+  postedAt            DateTime?
   createdAt           DateTime @default(now())
   updatedAt           DateTime @updatedAt
 
   reviewRun           ReviewRun @relation(fields: [reviewRunId], references: [id])
+
+  @@unique([reviewRunId, fingerprint])
+  @@index([status, processingExpireAt])
+}
+
+model ReviewDispatch {
+  id              String      @id @default(uuid())
+  kind            String   //review-comments
+  dedupeKey       String   @unique
+  payload         Json
+  status          String   @default("pending") //pending, publishing, published, failed
+  publishingWorkerId    String?
+  publishingExpireAt    DateTime?
+  attemptCount    Int?     @default(0)
+  availableAt     DateTime @default(now())
+  publishedAt     DateTime?
+  lastError       String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([status, availableAt])
 }
 
 model RepoFile {
