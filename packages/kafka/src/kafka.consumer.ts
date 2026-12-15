@@ -49,6 +49,10 @@ export type PrCommentRequestPayload = {
   requestedAt: string;
 };
 
+export type ReviewConsumerContext = {
+    heartbeat: () => Promise<void>;
+}
+
 const getInstance = async (groupId: string): Promise<Consumer> =>{
     if(consumerInstance.has(groupId)) return consumerInstance.get(groupId)!
 
@@ -58,7 +62,7 @@ const getInstance = async (groupId: string): Promise<Consumer> =>{
     return consumer;
 }
 
-export const ingestConsumer = async(onIngest: (payload: RepoIngestRequestPayload)=> void) => {
+export const ingestConsumer = async(onIngest: (payload: RepoIngestRequestPayload)=> Promise<void>) => {
 // export const ingestConsumer = async(onIngest: (repositoryId: string, installationId: string, cloneUrl: string)=> void) => {
     const consumer = await getInstance("repo-ingest-consumer")
     await consumer.subscribe({topic: TOPICS.INGEST_JOB, fromBeginning: false})
@@ -67,34 +71,34 @@ export const ingestConsumer = async(onIngest: (payload: RepoIngestRequestPayload
             const payload = JSON.parse(message.value?.toString() || '{}')
             // const {repositoryId, installationId, cloneUrl} = JSON.parse(message.value?.toString() || '{}')
             if (!payload.repositoryId) return
-            onIngest(payload)
+            await onIngest(payload)
             // if (repositoryId) onIngest(repositoryId, installationId, cloneUrl)
         }
     })
 } 
 
-export const reviewConsumer = async(onReview: (payload: PrReviewRequestPayload )=> void) => {
+export const reviewConsumer = async(onReview: (payload: PrReviewRequestPayload, context: ReviewConsumerContext )=> Promise<void>) => {
     const consumer = await getInstance("pr-review-consumer")
-    await consumer.subscribe({topic: TOPICS.REVIEW_SUMMARY, fromBeginning: false})
-    consumer.run({
-        eachMessage: async ({message}: EachMessagePayload) =>{
-        const {payload} = JSON.parse(message.value?.toString() || '{}')
+    await consumer.subscribe({topic: TOPICS.REVIEW_JOB, fromBeginning: false})
+   await consumer.run({
+        eachMessage: async ({message, heartbeat}: EachMessagePayload) =>{
+        const payload = JSON.parse(message.value?.toString() || '{}')
             // const {repositoryId} = JSON.parse(message.value?.toString() || '{}')
-            if (payload.repositoryId) onReview(payload)
-            // if(repositoryId) onReview(repositoryId)
+            //parse the payload into PrRequestpayload
+            if (payload.repositoryId) await onReview(payload, {heartbeat})
         }
     })
 } 
 
-export const commentConsumer = async(onComment: (payload: PrCommentRequestPayload)=> void) => {
+export const commentConsumer = async(onComment: (payload: PrCommentRequestPayload)=> Promise<void>) => {
     const consumer = await getInstance("pr-comment-consumer")
-    await consumer.subscribe({topic: TOPICS.REVIEW_SUMMARY, fromBeginning: false})
-    consumer.run({
+    await consumer.subscribe({topic: TOPICS.COMMENT_JOB, fromBeginning: false})
+    await consumer.run({
         eachMessage: async ({message}: EachMessagePayload) =>{
-            const {payload} = JSON.parse(message.value?.toString() || '{}')
+            const payload = JSON.parse(message.value?.toString() || '{}')
             // const {repositoryId} = JSON.parse(message.value?.toString() || '{}')
             // if(repositoryId) onComment(repositoryId)
-            if (payload.repositoryId) onComment(payload)
+            if (payload.repositoryId) await onComment(payload)
         }
     })
 }

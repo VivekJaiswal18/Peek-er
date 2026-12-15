@@ -70,9 +70,9 @@ export const ingestProducer = async(payload: RepoIngestRequestPayload) => {
 export const reviewProducer = async(payload: PrReviewRequestPayload) => {
     const producer = await getProducerInstance()
     await producer.send({
-        topic: "review-job",
+        topic: TOPICS.REVIEW_JOB,
         messages:[{
-            key: String(payload.repositoryId),
+            key: `${payload.repositoryId}:${payload.pullNumber}`,
             value: JSON.stringify(payload)
         }]
     })
@@ -81,7 +81,7 @@ export const reviewProducer = async(payload: PrReviewRequestPayload) => {
 export const commentProducer = async(payload: PrCommentRequestPayload) => {
     const producer = await getProducerInstance()
     await producer.send({
-        topic: "review-summary",
+        topic: TOPICS.COMMENT_JOB,
         messages:[{
             key: String(payload.repositoryId),
             value: JSON.stringify(payload)
