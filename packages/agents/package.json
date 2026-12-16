@@ -1,11 +1,13 @@
 {
-  "name": "agents",
+  "name": "@repo/agents",
   "version": "1.0.0",
   "description": "",
   "main": "./dist/index.js",
   "type": "commonjs",
   "scripts": {
-    "build": "tsc -b"
+    "build": "tsc -b",
+    "eval:create-dataset": "tsx ./src/scripts/create-golden-dataset.ts",
+    "eval:run": "tsx ./src/scripts/run-evals.ts"
   },
   "keywords": [],
   "author": "",
@@ -16,6 +18,9 @@
     "@langchain/openai": "^1.5.3",
     "@langchain/openrouter": "^0.4.3",
     "@types/node": "^22.15.3",
+    "dotenv": "^17.4.2",
+    "langsmith": "^0.8.9",
+    "tsx": "^4.23.5",
     "typescript": "^6.0.3",
     "zod": "^4.4.3"
   }
