@@ -1,1 +1,1 @@
-{"root":["./src/index.ts","./src/kafka-worker.ts"],"version":"6.0.3"}
+{"root":["./src/comment-handler.ts","./src/index.ts","./src/kafka-worker.ts","./src/prepare-review-comments.ts","./src/review-dispatch-publisher.ts","./src/review-handler.ts","./src/run-code-review.ts"],"errors":true,"version":"6.0.3"}
