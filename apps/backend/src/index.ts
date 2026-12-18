@@ -12,7 +12,10 @@ import {
   recordGithubInstallation,
   verifyGithubWebhookSignature,
   type GitHubInstallation,
-} from "./services/github.service";
+} from "@repo/github-services";
+// } from "./services/github.service";
+import { commentConsumer, ingestProducer, reviewProducer } from "@repo/kafka";
+import { v4 } from "uuid";
 
 const app = express();
 const webOrigin = process.env.WEB_APP_URL ?? "http://localhost:3000";
@@ -27,11 +30,11 @@ app.use(
 );
 app.use(
   express.json(
-    // {
-    // verify: (request, _response, buffer) => {
-    //   (request as Request).rawBody = Buffer.from(buffer);
-    // },
-  // }
+    {
+    verify: (request, _response, buffer) => {
+      (request as Request).rawBody = Buffer.from(buffer);
+    },
+  }
 ),
 );
 
@@ -201,6 +204,8 @@ app.post(
         parsed.data.installationId,
       );
 
+    // await ingestProducer()
+
       return response.status(200).json({
         message: "GitHub installation connected successfully",
         setupAction: parsed.data.setupAction ?? null,
@@ -289,6 +294,32 @@ app.post("/github/webhook", async (request: Request, response: Response) => {
   const body = request.body as {
     action?: string;
     installation?: GitHubInstallation;
+    pull_request?: {
+      id: number,
+      number: number,
+      title: string,
+      user: {
+        login: string,
+      },
+      base: {
+        ref: string,
+        sha: string,
+      },
+      head: {
+        ref: string,
+        sha: string,
+      },
+    },
+    repository?:{
+      id: number,
+      name: string,
+      full_name: string,
+      clone_url: string,
+      default_branch: string,
+      owner: {
+        login: string
+      },
+    }
   };
 
   try {
@@ -315,15 +346,102 @@ app.post("/github/webhook", async (request: Request, response: Response) => {
       const installation = await prisma.gitInstallation.findUnique({
         where: { installationId: String(body.installation.id) },
       });
-      if (installation?.userId) {
+      if (installation?.userId != null) {
         await connectGithubInstallation(
           installation.userId,
           installation.installationId,
         );
-      }
+      } //add updation of removed repo access with status inactive in schema for that repo
       return response
-        .status(202)
+        .status(200)
         .json({ message: "Repository access synchronized" });
+    }
+
+    if(event === "pull_request" && body.repository && body.pull_request && body.installation && ["opened", "reopened", "synchronize"].includes(body.action ?? "")){
+      const pullRequestPayload = body.pull_request;
+      const installationPayload = body.installation;
+      const repositoryPayload = body.repository;
+       const repo = await prisma.repository.findUnique({
+        where: {
+          provider_providerRepoId: {
+          providerRepoId: String(body.repository.id),
+          provider: "github"
+          }
+        },
+        include: {
+          gitInstallation: true
+        },
+       })
+
+       if (!repo){
+        throw new Error("Github repository not connected yet")
+       }
+       if(body.installation.id !== Number(repo.gitInstallation.installationId)){
+        throw new Error("Git Installation does not have access to this repository!")
+       }
+
+       const result = await prisma.$transaction(async (tx)=>{
+         const pullRequest = await tx.pullRequest.upsert({
+           where:{
+             repositoryId_number:{
+               repositoryId: repo.id,
+               number: pullRequestPayload.number
+              }
+            },
+            create:{
+              repositoryId: repo.id,
+              providerPrId: String(pullRequestPayload.id),
+              number: pullRequestPayload.number,
+              title: pullRequestPayload.title,
+              author: pullRequestPayload.user.login,
+              state: "open",
+              baseBranch: pullRequestPayload.base.ref,
+              headBranch: pullRequestPayload.head.ref,
+              baseSha: pullRequestPayload.base.sha,
+              headSha: pullRequestPayload.head.sha,
+              // diffUrl: 
+            },
+            update:{
+              title: pullRequestPayload.title,
+              baseBranch: pullRequestPayload.base.ref,
+              headBranch: pullRequestPayload.head.ref,
+              baseSha: pullRequestPayload.base.sha,
+              headSha: pullRequestPayload.head.sha,
+              state: "open"
+            }
+          }
+       )
+       const reviewRun = await prisma.reviewRun.create({
+         data: {
+           userId: repo.userId,
+           pullRequestId: pullRequestPayload.id,
+           status: "queued",
+           triggerType: "webhook",
+           model: "OpenAI-120b OSS",
+           startedAt: new Date().toISOString(),
+          }
+        })
+        return{
+          reviewRun,
+          pullRequest
+        }
+      })
+        await reviewProducer({
+        eventId: String(v4()),
+        schemaVersion: 1,
+        repositoryId: Number(repo.providerRepoId),
+        pullRequestId: body.pull_request.id,
+        reviewRunId: result.reviewRun.id,
+        installationId: String(repo.gitInstallationId),
+        owner: repo.owner,
+        repo: repo.name,
+        pullNumber: body.pull_request.number,
+        baseSha: body.pull_request.base.sha,
+        headSha: body.pull_request.head.sha,
+        requestedAt: new Date().toISOString()
+      })
+
+      // await commentConsumer({})
     }
 
     return response.status(200).json({ message: "Event ignored" });
@@ -339,6 +457,7 @@ app.post(
   "/review-run",
   authenticate,
   (_request: Request, response: Response) => {
+    // AgentProducer(diffs)
     return response
       .status(501)
       .json({ message: "Review job publishing is not implemented" });
