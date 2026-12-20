@@ -625,3 +625,11 @@ High-priority work, based on the current source:
 4. Include migrations for schema changes.
 5. Document new environment variables and never commit secrets.
 6. For Kafka changes, update producers, consumers, topic constants, and this README together. -->
+
+
+
+
+<!-- // /repositories-> /github/connect -> /{appSlug}/installations/new
+// -> setup URL (FE /github/callback/route.ts) -> (backend -post - /github/installations) -> getAccessToken & connectGithubInstallation (backend upserts to db) -> /github/callback (FE) -> github/callback redirects to /repositories return NextResponse.redirect(successUrl); -->
+
+<!-- Evals, GuardRails, Automated eval harnesses, LLM-as-a-judge, regression testing, hallucination metrics, ReAct loops -->
