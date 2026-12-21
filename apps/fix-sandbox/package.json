@@ -1,0 +1,19 @@
+{
+  "name": "fix-sandbox",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "build": "tsc -b",
+    "dev": "pnpm build && node dist/index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@types/node": "^22.15.3",
+    "kafkajs": "^2.2.4",
+    "typescript": "^7.1.2"
+  }
+}
