@@ -427,7 +427,7 @@ app.post("/github/webhook", async (request: Request, response: Response) => {
         }
       })
         await reviewProducer({
-        eventId: String(v4()),
+        eventId: v4(),
         schemaVersion: 1,
         repositoryId: Number(repo.providerRepoId),
         pullRequestId: body.pull_request.id,
@@ -469,3 +469,11 @@ app.listen(8080)
 // app.listen(port, () => {
 //   console.log(`Peek-er API listening on port ${port}`);
 // });
+
+
+
+// handle the reviewConsumer, commentConsumer*, inside reviewConsumer start the ai workflow for review, handle quickFix separetly with sandbox, create ondemand tree-sitter, ripgrep ast, or scip, ts-morph, put bare git in efs and increment it on every pr and use this as base in the sandbox + the diff on top of it to skip cloning entire repo and patch fix on it, only after that plan about storing repo index in pg db
+
+// test quick-fix flow and complete quick-fix flow
+
+//for quickfix maybe do shallow copy from git bare and then run it first to get the issue in current code and then start fixing or adding code in it

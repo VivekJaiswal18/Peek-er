@@ -20,7 +20,7 @@ function findingFingerprint(finding: {
 }
 
 function riskLevel(findings: Array<{ severity: string }>) {
-  if (findings.some((finding) => finding.severity === "critical")) return "high";
+  if (findings.some((finding) => finding.severity === "critical")) /*return "high";*/ return "critical"
   if (findings.some((finding) => finding.severity === "high")) return "high";
   if (findings.some((finding) => finding.severity === "medium")) return "medium";
   return "low";
@@ -60,7 +60,7 @@ export async function runCodeReview(input: {
         finishedAt: new Date(),
         processingWorkerId: null,
         processingExpireAt: null,
-        errorMessage: null,
+        errorMessage: null, //could be result.error for failed atmpt
       },
     });
 
