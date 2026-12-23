@@ -1,4 +1,4 @@
-import 'dotenv/config'
+// import 'dotenv/config'
 import { langsmithClient } from '../langSmith-client';
 import { goldenExamples } from '../goldenDataset';
 

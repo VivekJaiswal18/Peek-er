@@ -1,4 +1,4 @@
-import 'dotenv/config'
+// import 'dotenv/config'
 import { ChatOpenAI } from "@langchain/openai";
 import { z } from "zod";
 
@@ -52,7 +52,7 @@ function createModel(task: ReviewModelTask) {
     maxTokens: task === "specialist" ? 4_000 : 1_000,
     timeout: 45_000,
     maxRetries: 1,
-    streamUsage: false,
+    streamUsage: false, // make true for cost limit
     configuration: {
       baseURL: "https://openrouter.ai/api/v1",
       defaultHeaders: {
@@ -73,7 +73,7 @@ export async function requestStructuredReview<T extends z.ZodTypeAny>(input: {
   systemPrompt: string;
   reviewData: unknown;
 }): Promise<z.infer<T>> {
-  const serializedData = JSON.stringify(input.reviewData);
+  const serializedData = JSON.stringify(input.reviewData).replace(/</g, "\\u003c");;
 
   if (serializedData.length > MAX_INPUT_CHARACTERS) {
     throw new Error(

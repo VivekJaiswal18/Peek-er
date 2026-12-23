@@ -24,6 +24,7 @@ Do not invent findings. Use only the supplied validated findings.
       pullNumber: state.pullNumber,
       plan: state.plan,
       findings: state.findings,
+      //diff. file list
     },
   });
 

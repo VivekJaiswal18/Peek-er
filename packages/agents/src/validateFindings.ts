@@ -1,4 +1,4 @@
-import 'dotenv/config'
+// import 'dotenv/config'
 import type { ReviewFinding, ReviewState, ReviewGraphState, CodeContextItem, DiffHunk } from "./state";
 
 function findingKey(finding: ReviewFinding): string {

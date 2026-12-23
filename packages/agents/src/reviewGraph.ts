@@ -7,6 +7,7 @@ import { summaryAgent } from "./summaryAgent";
 import { validateFindings } from "./validateFindings";
 import { langsmithClient } from "./langSmith-client";
 import {traceable, TraceableFunction} from "langsmith/traceable"
+import { addSyntheticLeadingComment } from "typescript";
 
 export const graph: any = new StateGraph(ReviewState)
   .addNode("plan_review", planReview)
@@ -22,8 +23,10 @@ export const graph: any = new StateGraph(ReviewState)
   .addEdge("plan_review", "bug_review")
   .addEdge("plan_review", "security_review")
 
-  .addEdge("bug_review", "validate_findings")
-  .addEdge("security_review", "validate_findings")
+  // .addEdge("bug_review", "validate_findings")
+  // .addEdge("security_review", "validate_findings")
+
+  .addEdge(["bug_review", "security_review"], "validate_findings") //only for all fan-out, for conditionalEdge use the above commented one
 
   .addEdge("validate_findings", "write_summary")
   .addEdge("write_summary", END)
