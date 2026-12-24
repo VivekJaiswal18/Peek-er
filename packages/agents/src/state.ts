@@ -69,7 +69,7 @@ export const ReviewState:any = Annotation.Root({
   changedLinesByPath: Annotation<Record<string, number[]>>(),
 
   plan: Annotation<ReviewPlan>({
-      value: (_current: ReviewPlan, update: ReviewPlan) => update,/*check why */
+      reducer: (_current: ReviewPlan, update: ReviewPlan) => update,/*check why */
     default: () => ({
       specialists: [],
       reasons: {},
@@ -79,31 +79,24 @@ export const ReviewState:any = Annotation.Root({
 
   // Parallel specialist agents append only here.
   rawFindings: Annotation<ReviewFinding[]>({
-  value: (current: ReviewFinding[], update: ReviewFinding[]) => current.concat(update),
+  reducer: (current: ReviewFinding[], update: ReviewFinding[]) => current.concat(update),
     // reducer: (current, update) => current.concat(update),/*check why */
     default: () => [],
   }),
 
   // Only the validator writes this field.
   findings: Annotation<ReviewFinding[]>({
-      value: (_current: ReviewFinding[], update: ReviewFinding[]) => update, /*check why */
+      reducer: (_current: ReviewFinding[], update: ReviewFinding[]) => update, /*check why */
     default: () => [],
   }),
 
   summary: Annotation<string>({
-      value: (_current: string, update: string) => update, /*check why */
+      reducer: (_current: string, update: string) => update, /*check why */
     default: () => "",
   }),
 });
 
 export type ReviewGraphState = typeof ReviewState.State;
-
-
-
-
-
-// export type 
-
 
 
 
