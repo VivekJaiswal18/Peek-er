@@ -1,7 +1,7 @@
 import { MessagesValue, StateSchema, ReducedValue } from "@langchain/langgraph";
 import {z} from "zod"
 
-export const FixState: any = new StateSchema({
+export const FixAgentState: any = new StateSchema({
     messages: MessagesValue,
     deployment_id: z.number().int(),
     buildLog: z.string(),
@@ -18,4 +18,4 @@ export const FixState: any = new StateSchema({
 })
 
 
-export const FixStateGraph = typeof FixState
+export const FixGraphState = typeof FixState

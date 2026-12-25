@@ -1,6 +1,6 @@
 import 'dotenv/config'
 import {langsmithClient} from "./langSmith-client";
-import {ReviewGraphState, SpecialistName, ChangedFile, CodeContextItem, DiffHunk} from "./state";
+import {ReviewGraphState, SpecialistName, ChangedFile, CodeContextItem, DiffHunk} from "../state";
 
 export type ExpectedFinding = {
   category: "bug" | "security";

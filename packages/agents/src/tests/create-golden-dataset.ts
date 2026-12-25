@@ -1,6 +1,6 @@
 // import 'dotenv/config'
-import { langsmithClient } from '../langSmith-client';
-import { goldenExamples } from '../goldenDataset';
+import { langsmithClient } from './langSmith-client';
+import { goldenExamples } from './goldenDataset';
 
 async function main() {
   const dataset = await langsmithClient.createDataset('code-review-golden-v6', {

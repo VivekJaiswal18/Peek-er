@@ -1,7 +1,7 @@
 import { StateGraph } from "@langchain/langgraph";
 import { FixState } from "./quickFixState";
 
-export const fixGraph: any = new StateGraph(FixState)
+export const fixAgentGraph: any = new StateGraph(FixState)
     .addNode("getContext", getContext)
     .addNode("getContext", getContext)
     .addConditionalEdges()
@@ -9,3 +9,4 @@ export const fixGraph: any = new StateGraph(FixState)
     .addEdge()
     .addEdge()
     .addEdge()
+    .compile()

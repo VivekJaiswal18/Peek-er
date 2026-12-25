@@ -104,7 +104,7 @@
 
 import "dotenv/config";
 import { evaluate } from "langsmith/evaluation";
-import { langsmithClient } from "../langSmith-client";
+import { langsmithClient } from "./langSmith-client";
 import { graph } from "../reviewGraph";
 import { deterministicEvaluators } from "./evaluators";
 

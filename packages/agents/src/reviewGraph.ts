@@ -5,7 +5,7 @@ import { securityAgent } from "./securityAgent";
 import { ReviewGraphState, ReviewState } from "./state";
 import { summaryAgent } from "./summaryAgent";
 import { validateFindings } from "./validateFindings";
-import { langsmithClient } from "./langSmith-client";
+import { langsmithClient } from "./tests/langSmith-client";
 import {traceable, TraceableFunction} from "langsmith/traceable"
 import { addSyntheticLeadingComment } from "typescript";
 
