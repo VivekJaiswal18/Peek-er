@@ -3,8 +3,8 @@ import {z} from "zod"
 
 export const FixAgentState: any = new StateSchema({
     messages: MessagesValue,
-    deployment_id: z.number().int(),
-    buildLog: z.string(),
+    // deployment_id: z.number().int(),
+    // buildLog: z.string(),
     diff: z.string(),
     issueFile: z.string(),
     fixingPlan: z.string(),
@@ -18,4 +18,4 @@ export const FixAgentState: any = new StateSchema({
 })
 
 
-export const FixGraphState = typeof FixState
+export type FixGraphState = typeof FixAgentState
