@@ -1,6 +1,6 @@
 import {DynamicTool, tool} from "@langchain/core/tools"
 import {z} from "zod"
-import { ExecRequest } from "./readFile"
+import { ExecRequest } from "./readFileTool"
 
 const applyFixSchema = z.object({
     sha: z.string(),

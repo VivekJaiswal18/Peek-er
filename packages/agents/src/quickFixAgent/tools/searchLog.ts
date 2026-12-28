@@ -1,7 +1,7 @@
 import {ToolNode} from "@langchain/langgraph/prebuilt"
 import {tool} from "@langchain/core/tools"
 import {z} from "zod"
-import {prisma} from "@repo/db"
+// import {prisma} from "@repo/db"
 import type { RunnableConfig } from "@langchain/core/runnables";
 
 const LogsSchema = z.object({

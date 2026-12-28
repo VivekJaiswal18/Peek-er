@@ -1,6 +1,6 @@
 import { convertToOpenAIFunction } from "@langchain/core/utils/function_calling"
 import z, { config } from "zod"
-import { ExecRequest } from "./readFile"
+import { ExecRequest } from "./readFileTool"
 import {tool} from "@langchain/core/tools"
 
 const commitPRSchema = z.object({

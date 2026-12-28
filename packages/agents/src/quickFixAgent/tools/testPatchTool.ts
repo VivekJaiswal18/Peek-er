@@ -1,6 +1,6 @@
 import {tool} from "@langchain/core/tools"
 import {z} from "zod"
-import { ExecRequest } from "./readFile";
+import { ExecRequest } from "./readFileTool";
 
 const testPatchSchema = z.object({
     diff: z.string(),
