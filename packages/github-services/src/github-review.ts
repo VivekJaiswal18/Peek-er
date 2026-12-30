@@ -141,7 +141,7 @@ export async function createReviewComment(input: {
 } 
 
 export async function fetchGitBlob(owner: string, repo: string, token: string, blobsha: string, maximunBytes?: number){
-    const maximumBytes = maximunBytes ?? 500_000;
+    const maximumBytes = maximunBytes ?? 900_000;
 
     const result = await githubRequest(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/git/blobs/${blobsha}`, token)
 

@@ -1,5 +1,5 @@
 import {ToolNode} from "@langchain/langgraph/prebuilt"
-import {tool} from "@langchain/core/tools"
+import {StructuredToolInterface, tool} from "@langchain/core/tools"
 import {z} from "zod"
 // import {prisma} from "@repo/db"
 import type { RunnableConfig } from "@langchain/core/runnables";
@@ -62,7 +62,7 @@ function windows(hits: number[], total: number, ctx: number): [number, number][]
 const render = (lines: string[], wins: [number, number][]) =>
   wins.map(([s, e]) => lines.slice(s, e + 1).map((l, k) => `${s + k + 1}: ${l}`).join("\n")).join("\n--\n");
 
-export const searchLog = tool(
+export const searchLog: StructuredToolInterface = tool(
   async ({ query, startLine, endLine, context, maxMatches }, config) => {
     const raw = ctxOf(config).buildLog;
     if (!raw) return "No build log available.";

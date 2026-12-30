@@ -1,7 +1,7 @@
 import { z } from "zod";
-import type {ReviewFinding, ReviewState, ReviewGraphState}  from "./state";
+import type {ReviewFinding, ReviewState, ReviewGraphState}  from "../state";
 // import { ChatOpenAI } from "@langchain/openai";
-import {requestStructuredReview } from "./modelGateway"
+import {requestStructuredReview } from "../modelGateway"
 import { isTemplateSpan } from "typescript";
 
 const FindingSchema = z.object({

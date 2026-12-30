@@ -2,15 +2,15 @@ import { START, StateGraph, END } from "@langchain/langgraph";
 import { FixGraphState, FixAgentState } from "./quickFixState";
 import { modelNode } from "../nodes/modelNode";
 import { toolNode } from "../nodes/toolNode";
-import {shouldContinue} from "../nodes/conditionalEdge"
+import {shouldContinue, afterTools} from "../nodes/conditionalEdge"
 
 export const fixAgentGraph: FixGraphState = new StateGraph(FixAgentState)
     .addNode("modelNode", modelNode)
     .addNode("toolNode", toolNode)
 
     .addEdge(START, modelNode)
-    .addConditionalEdges(modelNode, shouldContinue, ["toolNode", END])
-    .addConditionalEdges("toolNode", shouldContinue, ["modelNode", END])
+    .addConditionalEdges(modelNode, afterTools, ["toolNode", END])
+    .addConditionalEdges("toolNode", afterTools, ["modelNode", END])
     .compile()
 
     //quick-fix types-

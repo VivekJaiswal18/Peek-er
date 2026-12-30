@@ -1,4 +1,4 @@
-import {tool} from "@langchain/core/tools"
+import {StructuredToolInterface, tool} from "@langchain/core/tools"
 import {z} from "zod"
 import { ExecRequest } from "./readFileTool";
 
@@ -9,7 +9,7 @@ const testPatchSchema = z.object({
     // path: z.string(),
 });
 
-export const testPatch = tool(
+export const testPatch: StructuredToolInterface = tool(
     async({diff}, config) =>{
         const {exec} = config!.configurable as {exec: (e: ExecRequest)=>Promise<string>}
         // return JSON.stringify(await exec({op: "testPatch", diff}))

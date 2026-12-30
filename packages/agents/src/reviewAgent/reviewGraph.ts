@@ -1,11 +1,11 @@
 import { END, START, StateGraph } from "@langchain/langgraph";
-import { bugAgent } from "./bugAgent";
+import { bugAgent } from "./agents/bugAgent";
 import { planReview } from "./orchestration";
-import { securityAgent } from "./securityAgent";
+import { securityAgent } from "./agents/securityAgent";
 import { ReviewGraphState, ReviewState } from "./state";
-import { summaryAgent } from "./summaryAgent";
+import { summaryAgent } from "./agents/summaryAgent";
 import { validateFindings } from "./validateFindings";
-import { langsmithClient } from "./tests/langSmith-client";
+import { langsmithClient } from "../tests/langSmith-client";
 import {traceable, TraceableFunction} from "langsmith/traceable"
 import { addSyntheticLeadingComment } from "typescript";
 

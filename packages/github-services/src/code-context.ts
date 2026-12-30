@@ -15,7 +15,8 @@ import type {
 
 const MAXIMUM_AST_FILES = 50;
 const MAXIMUM_CONTEXT_CHARACTERS =
-  600_000;
+  100_000;
+  // 600_000;
 
 function isGeneratedFile(path: string): boolean {
   return (
@@ -108,7 +109,7 @@ export async function buildCodeContext(input: {
 
     try {
       content = await fetchGitBlob(
-        input.owner, input.repo, input.token, file.blob_sha, 500_000,
+        input.owner, input.repo, input.token, file.blob_sha, 900_000,
       );
     } catch (error) {
       skippedFiles.push({

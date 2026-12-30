@@ -1,8 +1,8 @@
 // packages/agents/src/agents/securityAgent.ts
 import { ChatOpenAI } from "@langchain/openai";
-import {ReviewGraphState, ReviewFinding} from "./state"
+import {ReviewGraphState, ReviewFinding} from "../state"
 import { string, z } from "zod";
-import { requestStructuredReview } from "./modelGateway";
+import { requestStructuredReview } from "../modelGateway";
 
 const SecurityFindingSchema = z.object({
   findings: z.array(

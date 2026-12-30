@@ -1,4 +1,4 @@
-import {DynamicTool, tool} from "@langchain/core/tools"
+import {StructuredToolInterface, tool} from "@langchain/core/tools"
 import {z} from "zod"
 import { ExecRequest } from "./readFileTool"
 
@@ -12,7 +12,7 @@ const applyFixSchema = z.object({
     })),
     diff: z.string()
 })
-export const applyFix: DynamicTool<void, unknown> = tool(
+export const applyFix: StructuredToolInterface = tool(
     async ({diff}, config)=>{
         const {exec} = config!.configurable as {
             exec: (r: ExecRequest) => Promise<string>

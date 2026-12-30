@@ -105,7 +105,7 @@
 import "dotenv/config";
 import { evaluate } from "langsmith/evaluation";
 import { langsmithClient } from "./langSmith-client";
-import { graph } from "../reviewGraph";
+import { graph } from "../reviewAgent/reviewGraph";
 import { deterministicEvaluators } from "./evaluators";
 
 function requireEnvironment(name: string) {

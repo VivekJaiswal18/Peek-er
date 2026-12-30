@@ -1,6 +1,6 @@
 import { z } from "zod";
-import type { ReviewGraphState } from "./state";
-import { requestStructuredReview } from "./modelGateway";
+import type { ReviewGraphState } from "../state";
+import { requestStructuredReview } from "../modelGateway";
 
 const SummarySchema = z.object({
   summary: z.string().max(4_000),

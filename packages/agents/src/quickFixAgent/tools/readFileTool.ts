@@ -1,4 +1,4 @@
-import {tool} from "@langchain/core/tools"
+import {StructuredToolInterface, tool} from "@langchain/core/tools"
 import { z } from "zod"
 
 const readFileSchema = z.object({
@@ -23,7 +23,7 @@ export const ExecRequest = z.discriminatedUnion("op",[
 
 export type ExecRequest = z.infer<typeof ExecRequest>
 
-export const readFile = tool(
+export const readFile: StructuredToolInterface = tool(
     async (args, config)=> {
         const {exec} = config!.configurable as {exec: (r: ExecRequest)=> Promise<string>}
         return exec({op: "readFile", ...args})
@@ -35,7 +35,7 @@ export const readFile = tool(
 })
 
 
-export const grep = tool(
+export const grep: StructuredToolInterface = tool(
   async ( args, config) =>{
     const {exec} = config!.configurable as {exec: (r: ExecRequest)=> Promise<string>}
     return exec({op: "grep", ...args})

@@ -1,4 +1,4 @@
-import { tool } from "@langchain/core/tools";
+import { StructuredToolInterface, tool } from "@langchain/core/tools";
 import { diff } from "util";
 import {z} from "zod";
 import { clip, ctxOf, toRegex } from "./searchLog";
@@ -43,7 +43,7 @@ function parseDiff(diff: string): FileDiff[] {
   });
 }
 
-export const searchDiff = tool(
+export const searchDiff: StructuredToolInterface = tool(
   async ({ file, query, maxHunks }, config) => {
     const diff = ctxOf(config).diff;
     if (!diff) return "No diff available. Use readFile or grep on the source instead.";
