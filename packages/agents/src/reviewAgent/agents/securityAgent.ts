@@ -2,6 +2,7 @@
 import { ChatOpenAI } from "@langchain/openai";
 import {ReviewGraphState, ReviewFinding} from "../state"
 import { string, z } from "zod";
+import {ScanResult} from "../utils"
 import { requestStructuredReview } from "../modelGateway";
 
 const SecurityFindingSchema = z.object({
@@ -57,6 +58,8 @@ If evidence is insufficient, return no finding.
   reviewData: {
     repository: state.repositoryName,
     pullNumber: state.pullNumber,
+    scannerFindings: state.scannerFindings,
+    scannerErrors: state.scannerErrors,
     changedLinesByPath: state.changedLinesByPath,
     context,
   },

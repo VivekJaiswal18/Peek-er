@@ -3,6 +3,7 @@ import type {ReviewFinding, ReviewState, ReviewGraphState}  from "../state";
 // import { ChatOpenAI } from "@langchain/openai";
 import {requestStructuredReview } from "../modelGateway"
 import { isTemplateSpan } from "typescript";
+import { ScanResult } from "../utils";
 
 const FindingSchema = z.object({
   findings: z.array(
@@ -59,6 +60,7 @@ type BugAgentState = {
   repoName: string;
   pullNumber: number;
   diff: string;
+  scannerFindings: ScanResult
   changedFiles: Array<{
     path: string;
     patch: string;
@@ -91,6 +93,8 @@ If evidence is insufficient, return no finding.
   reviewData: {
     repository: state.repositoryName,
     pullNumber: state.pullNumber,
+    scannerFindings: state.scannerFindings,
+    scannerErrors: state.scannerErrors,
     changedLinesByPath: state.changedLinesByPath,
     context,
   },

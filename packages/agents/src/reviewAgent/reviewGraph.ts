@@ -8,15 +8,18 @@ import { validateFindings } from "./validateFindings";
 import { langsmithClient } from "../tests/langSmith-client";
 import {traceable, TraceableFunction} from "langsmith/traceable"
 import { addSyntheticLeadingComment } from "typescript";
+import {scannerNode} from "./nodes/scannerNode"
 
 export const graph: any = new StateGraph(ReviewState)
   .addNode("plan_review", planReview)
   .addNode("bug_review", bugAgent)
   .addNode("security_review", securityAgent)
+  .addNode("scannerNode", scannerNode)
   .addNode("validate_findings", validateFindings)
   .addNode("write_summary", summaryAgent)
 
-  .addEdge(START, "plan_review")
+  .addEdge(START, "scannerNode")
+  .addEdge("scannerNode", "plan_review")
 
   // These run in parallel. An unselected specialist returns immediately
   // without making a model request.

@@ -1,4 +1,5 @@
-import { Annotation, AnnotationRoot } from "@langchain/langgraph";
+import { Annotation } from "@langchain/langgraph";
+import { ScannerError, ScannerFinding, ScanResult } from "./utils";
 
 export type ChangedFile = {
   path: string;
@@ -89,7 +90,15 @@ export const ReviewState:any = Annotation.Root({
       reducer: (_current: ReviewFinding[], update: ReviewFinding[]) => update, /*check why */
     default: () => [],
   }),
-
+  workspaceRoot: Annotation<string>(),
+  scannerFindings: Annotation<ScannerFinding[]>({
+    reducer: (_current, update)=> update,
+    default: () => [],
+  }),
+  scannerErrors: Annotation<ScannerError[]>({
+    reducer: (_current, update)=> update,
+    default: () => [],
+  }),
   summary: Annotation<string>({
       reducer: (_current: string, update: string) => update, /*check why */
     default: () => "",
