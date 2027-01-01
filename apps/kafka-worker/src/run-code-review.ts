@@ -31,6 +31,7 @@ export async function runCodeReview(input: {
   workerId: string;
   repositoryName: string;
   pullNumber: number;
+  workspaceRoot: string;
   headSha: string;
   preparedCodeContext: PreparedCodeContext;
 }) {

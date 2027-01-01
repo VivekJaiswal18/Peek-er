@@ -42,7 +42,7 @@ export async function handleCommentEvent(workerId: string, payload: PrCommentReq
 
     const pullRequestFiles = await fetchPullRequestFiles(repository.owner, repository.name, pullRequest.number, String(token))
 
-    const PullRequestHeadSha = await fetchGithubPrHeadSha(pullRequest.number, String(token), repository.owner, repository.name)
+    const PullRequestHeadSha = await fetchGithubPrHeadSha(pullRequest.number, token.token, repository.owner, repository.name)
     
     if(PullRequestHeadSha !== reviewRun.reviewedHeadSha){
         const result = await prisma.reviewComment.updateMany({
@@ -57,7 +57,7 @@ export async function handleCommentEvent(workerId: string, payload: PrCommentReq
         return
     }
 
-    const listReviewComments = await fetchGithubComment(repository.owner, pullRequest.number, token, repository.name)
+    const listReviewComments = await fetchGithubComment(repository.owner, pullRequest.number, token.token, repository.name)
 
     const comments = await prisma.reviewComment.findMany({
         where: {
@@ -132,7 +132,7 @@ for (const comment of comments){
 
         const input = {
             owner: repository.owner,
-            token: token,
+            token: token.token,
             pullNumber: pullRequest.number,
             repo: repository.name,
             body: comment.body,

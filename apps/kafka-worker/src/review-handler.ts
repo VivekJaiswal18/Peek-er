@@ -142,9 +142,10 @@ export async function handleReviewEvent(payload: PrReviewRequestPayload, context
     await runCodeReview({
       reviewRunId: reviewRun.id,
       workerId: context.workerId,
-      repositoryName: `${repository.owner}/{repository.name}`,
+      repositoryName: `${repository.owner}/${repository.name}`,
       pullNumber: pullRequest.number,
       headSha: pullRequest.headSha,
+      workspaceRoot: string,
       // heartbeat: context.heartbeat,
       preparedCodeContext: PreparedCodeContext
     });
